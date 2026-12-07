@@ -1,0 +1,31 @@
+name: Publish RE:LOOP source
+on:
+  push:
+    paths:
+      - ".release/reloop-*.b64"
+      - ".github/workflows/publish-source.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore application and documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .release/reloop-*.b64 | base64 --decode > /tmp/reloop-source.tar.xz
+          mkdir -p /tmp/reloop
+          tar -xJf /tmp/reloop-source.tar.xz -C /tmp/reloop
+          test -f /tmp/reloop/reloop-prototype/index.html
+          test -f /tmp/reloop/reloop-prototype/src/app.js
+          cp -a /tmp/reloop/reloop-prototype/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish complete RE:LOOP application and documentation"
+            git push
+          fi
