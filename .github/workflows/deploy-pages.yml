@@ -1,0 +1,47 @@
+name: Deploy RE:LOOP to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "src/**"
+      - "assets/**"
+      - "manifest.webmanifest"
+      - "service-worker.js"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Prepare static website
+        run: |
+          mkdir -p /tmp/reloop-site
+          cp index.html manifest.webmanifest service-worker.js /tmp/reloop-site/
+          cp -R src assets /tmp/reloop-site/
+          test -s /tmp/reloop-site/index.html
+          test -s /tmp/reloop-site/src/app.js
+          test -s /tmp/reloop-site/src/styles.css
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/reloop-site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
