@@ -22,6 +22,10 @@ jobs:
           test -f /tmp/reloop/reloop-prototype/index.html
           test -f /tmp/reloop/reloop-prototype/src/app.js
           cp -a /tmp/reloop/reloop-prototype/. .
+          # The connector's automation token has contents permission but not
+          # the separate workflows permission. Do not try to push CI files.
+          rm -f .github/workflows/check.yml
+          rmdir .github/workflows .github 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
