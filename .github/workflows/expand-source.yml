@@ -1,0 +1,24 @@
+name: Expand RE:LOOP source
+on:
+  push:
+    paths:
+      - "reloop-source.tar.gz"
+permissions:
+  contents: write
+jobs:
+  publish-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand the complete project
+        run: |
+          mkdir -p /tmp/reloop
+          tar -xzf reloop-source.tar.gz -C /tmp/reloop
+          cp -a /tmp/reloop/reloop-prototype/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish complete RE:LOOP source and documentation"
+            git push
+          fi
