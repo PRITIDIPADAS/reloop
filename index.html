@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <meta name="description" content="RE:LOOP is a demand-first circularity network that matches idle materials to real needs before anyone buys new or throws useful things away.">
+  <title>RE:LOOP — Waste is a matching failure.</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="RE:LOOP dashboard">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-word">re<span>:</span>loop</span>
+      </a>
+      <div class="workspace-label">CIRCULARITY OPERATING SYSTEM</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">◫</span><span>Overview</span><span class="nav-dot"></span></button>
+        <button class="nav-link" data-page="sort"><span class="nav-icon">⌕</span><span>SortSense</span></button>
+        <button class="nav-link" data-page="exchange"><span class="nav-icon">↗</span><span>SecondLife Exchange</span><span class="nav-count" id="exchange-nav-count">08</span></button>
+        <button class="nav-link" data-page="demand"><span class="nav-icon">⌁</span><span>Demand Radar</span><span class="nav-count" id="demand-nav-count">03</span></button>
+        <button class="nav-link" data-page="litter"><span class="nav-icon">⌖</span><span>LitterSignal</span></button>
+        <button class="nav-link" data-page="routes"><span class="nav-icon">⇢</span><span>Recovery routes</span></button>
+        <button class="nav-link" data-page="impact"><span class="nav-icon">◒</span><span>Impact ledger</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-icon">✳</div>
+        <p class="sidebar-card-title">Buy less. Match better.</p>
+        <p class="sidebar-card-copy">Find existing stock before creating another purchase request.</p>
+        <div class="mini-progress"><span></span></div>
+        <div class="sidebar-card-foot"><span>ILLUSTRATIVE GOAL</span><strong>68%</strong></div>
+      </div>
+      <div class="profile-row">
+        <div class="avatar">PD</div>
+        <div class="profile-meta"><strong>Project demo</strong><span>Community coordinator</span></div>
+        <button class="icon-button tiny" id="reset-demo" title="Reset demo data" aria-label="Reset demo data">↻</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Overview</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-pill"><i></i> INTERACTIVE DEMO · LOCAL DATA</span>
+          <button class="icon-button notification-button" id="notification-button" aria-label="Notifications">♧<span></span></button>
+          <div class="top-avatar">PD</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard" aria-labelledby="dashboard-heading">
+        <div class="page-intro dashboard-intro">
+          <div>
+            <p class="eyebrow">THE DEMAND-FIRST CIRCULARITY NETWORK <span class="eyebrow-line"></span></p>
+            <h1 id="dashboard-heading">Stop buying what is <em>already waiting to be reused.</em></h1>
+            <p class="intro-copy">A school can have unused supplies in one room while another room orders more. RE:LOOP connects surplus to demand, then tracks the hand-off instead of counting good intentions.</p>
+            <div class="intro-actions"><button class="button button-dark" data-go="demand">Find a supply match <span>↗</span></button><button class="text-button" data-go="exchange">Open the material shelf <span>→</span></button></div>
+          </div>
+          <div class="hero-art" aria-label="Illustration of objects moving through a circular reuse system" role="img">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="orbit-core"><span>RE<br>USE</span><small>NOT WASTE</small></div>
+            <div class="orbit-object object-paper">▤<small>PAPER</small></div>
+            <div class="orbit-object object-bottle">♧<small>PLASTIC</small></div>
+            <div class="orbit-object object-book">▣<small>BOOKS</small></div>
+            <div class="orbit-object object-box">▧<small>CARDBOARD</small></div>
+            <div class="hero-stamp">KEEP<br>IT<br>MOVING <b>↗</b></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card stat-featured"><div class="stat-top"><span>Material weight tracked</span><span class="stat-icon">↗</span></div><div class="stat-value" id="stat-recovered">128.4<span> kg</span></div><div class="stat-foot"><span class="stat-trend">↑ 12.8%</span><span>vs. previous period</span></div><div class="stat-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Items rehomed</span><span class="stat-icon stat-icon-soft">↗</span></div><div class="stat-value" id="stat-rehomed">246</div><div class="stat-foot"><span class="stat-muted">SecondLife Exchange</span></div><div class="stat-bottom-line"><span style="width:74%"></span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Cleanup reports</span><span class="stat-icon stat-icon-soft">⌖</span></div><div class="stat-value" id="stat-reports">18</div><div class="stat-foot"><span class="stat-muted">Across 6 community zones</span></div><div class="stat-bottom-line"><span style="width:58%"></span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Open recovery tasks</span><span class="stat-icon stat-icon-soft">⇢</span></div><div class="stat-value" id="stat-tasks">07</div><div class="stat-foot"><span class="stat-muted">Ready for a volunteer</span></div><div class="stat-bottom-line"><span style="width:43%"></span></div></article>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">THE MATERIAL FLOW</p><h2>Where things go next</h2></div><button class="text-button" data-go="impact">Open impact ledger <span>→</span></button></div>
+        <article class="thesis-strip"><span class="thesis-index">THE RE:LOOP THESIS / 01</span><div><strong>Waste is often a matching failure.</strong><p>Surplus without visibility becomes disposal. Demand without visibility becomes unnecessary purchasing. RE:LOOP puts both sides on the same board.</p></div><button class="text-button" data-go="demand">See the matching engine <span>→</span></button></article>
+        <div class="dashboard-grid">
+          <article class="panel flow-panel">
+            <div class="panel-header"><div><h3>Recovery mix</h3><p>Illustrative distribution · demo data</p></div><button class="more-button" aria-label="More about recovery mix" title="Illustrative seeded demo data">•••</button></div>
+            <div class="flow-content"><div class="donut-wrap"><div class="donut-chart"><div class="donut-center"><strong id="flow-total">128.4</strong><span>KG TOTAL</span></div></div></div><div class="legend-list"><div><i class="legend-dot reuse-dot"></i><span>Reuse & redistribution</span><strong>54%</strong></div><div><i class="legend-dot recycle-dot"></i><span>Recycling stream</span><strong>29%</strong></div><div><i class="legend-dot repair-dot"></i><span>Repair & upcycling</span><strong>17%</strong></div><p class="legend-note">Illustrative demo split, not measured community data.</p></div></div>
+          </article>
+          <article class="panel activity-panel"><div class="panel-header"><div><h3>Recent movement</h3><p>Small actions, visible progress</p></div><button class="text-button" data-go="impact">View all <span>→</span></button></div><div class="activity-list" id="activity-list"></div></article>
+        </div>
+        <div class="section-heading compact-heading"><div><p class="eyebrow">START WHERE YOU ARE</p><h2>One useful next step</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="sort"><span class="quick-icon mint">⌕</span><span class="quick-copy"><strong>Not sure where it belongs?</strong><small>Get a practical sorting route for an item.</small></span><span class="quick-arrow">↗</span></button>
+          <button class="quick-card" data-go="exchange"><span class="quick-icon lilac">↗</span><span class="quick-copy"><strong>Have something useful?</strong><small>List it before it becomes waste.</small></span><span class="quick-arrow">↗</span></button>
+          <button class="quick-card" data-go="litter"><span class="quick-icon peach">⌖</span><span class="quick-copy"><strong>Notice a litter hotspot?</strong><small>Log it so people can coordinate.</small></span><span class="quick-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-sort" aria-labelledby="sort-heading">
+        <div class="page-title-row"><div><p class="eyebrow">01 / SORTSENSE</p><h1 id="sort-heading">Give it the <em>right route.</em></h1><p class="intro-copy">Search an item and get a practical first-look guide. When local rules vary, check your municipality or collection provider.</p></div><div class="page-mark">S<span>01</span></div></div>
+        <div class="sort-hero panel"><div class="sort-search-wrap"><label for="sort-search">WHAT ARE YOU HOLDING?</label><div class="search-field"><span>⌕</span><input id="sort-search" type="search" placeholder="Try ‘plastic bottle’, ‘notebook’, ‘battery’…" autocomplete="off"><button class="button button-lime" id="sort-search-button">Find route <span>→</span></button></div><div class="search-suggestions"><span>Try:</span><button data-sort-term="notebook">notebook</button><button data-sort-term="plastic bottle">plastic bottle</button><button data-sort-term="battery">battery</button><button data-sort-term="old uniform">old uniform</button></div></div><div class="sort-illustration"><div class="sort-circle">↘</div><div class="sort-mini-label">LESS GUESSING<br>MORE RECOVERY</div></div></div>
+        <div id="sort-result" class="sort-result-wrap" aria-live="polite"><div class="empty-state panel"><div class="empty-icon">⌕</div><h3>Search before you toss.</h3><p>Enter an item above or choose one of the examples to see its route.</p></div></div>
+        <div class="section-heading"><div><p class="eyebrow">QUICK REFERENCE</p><h2>Common material routes</h2></div></div>
+        <div class="material-grid" id="material-grid"></div>
+        <p class="fine-print">SortSense is an educational prototype, not a certified waste-classification system. Local recycling rules, accepted materials and safety procedures differ. Never open, dismantle or mix unknown hazardous items.</p>
+      </section>
+
+      <section class="page" id="page-exchange" aria-labelledby="exchange-heading">
+        <div class="page-title-row exchange-title"><div><p class="eyebrow">02 / SECONDLIFE EXCHANGE</p><h1 id="exchange-heading">Useful things, <em>moving again.</em></h1><p class="intro-copy">A community shelf for school supplies and everyday materials. Give an object another owner before it becomes another problem.</p></div><button class="button button-dark" id="open-listing-form">＋ List an item</button></div>
+        <div class="exchange-banner"><div class="exchange-banner-icon">✳</div><div><strong>One person's surplus is another person's starting point.</strong><span>Browse what neighbours and campus groups have made available.</span></div><div class="banner-count"><strong id="exchange-open-count">08</strong><span>LISTINGS<br>IN THE DEMO</span></div></div>
+        <div class="exchange-toolbar"><div class="filter-tabs" id="exchange-filters"><button class="filter-tab active" data-filter="all">All items</button><button class="filter-tab" data-filter="School supplies">School supplies</button><button class="filter-tab" data-filter="Books">Books</button><button class="filter-tab" data-filter="Everyday">Everyday</button><button class="filter-tab" data-filter="Materials">Materials</button></div><div class="exchange-search"><span>⌕</span><input id="exchange-search" placeholder="Search the shelf…" type="search" aria-label="Search exchange listings"></div></div>
+        <div class="listing-grid" id="listing-grid"></div>
+      </section>
+
+      <section class="page" id="page-demand" aria-labelledby="demand-heading">
+        <div class="page-title-row"><div><p class="eyebrow">03 / DEMAND RADAR · THE SIGNATURE ENGINE</p><h1 id="demand-heading">Find it before <em>you buy it.</em></h1><p class="intro-copy">A demand-first matching board for schools and community groups. Post what is needed, surface compatible surplus, and only count a purchase as intercepted after a real hand-off is confirmed.</p></div><button class="button button-dark" id="open-need-form">＋ Post a need</button></div>
+        <div class="demand-hero-grid">
+          <article class="demand-hero-copy"><span class="demand-kicker">THE QUESTION PROCUREMENT SHOULD ASK FIRST</span><h2>Does this already exist <em>somewhere nearby?</em></h2><p>RE:LOOP reverses the usual flow. Instead of waiting for unwanted items to appear, it starts with a real need and searches the community's idle stock.</p><div class="demand-steps"><span><b>01</b> Publish demand</span><span><b>02</b> Match local surplus</span><span><b>03</b> Confirm hand-off</span></div></article>
+          <article class="demand-signal"><div class="signal-top"><span>PROCUREMENT INTERCEPT</span><span class="signal-pulse"></span></div><strong id="demand-intercept-count">0</strong><p>confirmed needs fulfilled through reuse</p><div class="signal-divider"></div><div class="signal-foot"><span>Potential replacement value</span><strong id="demand-intercept-value">৳0</strong></div><small>Only completed hand-offs count. Values are user-entered estimates, not audited savings.</small></article>
+        </div>
+        <div class="demand-metrics" id="demand-metrics"><div><span>OPEN NEEDS</span><strong id="demand-open-count">03</strong><small>Still looking for stock</small></div><div><span>MATCH PROPOSALS</span><strong id="demand-proposed-count">02</strong><small>Awaiting hand-off</small></div><div><span>AVAILABLE SUPPLY</span><strong id="demand-supply-count">08</strong><small>Items on the community shelf</small></div><div><span>FULFILLED NEEDS</span><strong id="demand-fulfilled-count">00</strong><small>Confirmed through routes</small></div></div>
+        <div class="demand-board-head"><div><p class="eyebrow">EXPLAINABLE MATCHING · NO BLACK BOX</p><h2>Needs waiting for a match</h2><p>Each suggestion explains its score using category, shared item terms, quantity coverage and a shared location cue.</p></div><span class="engine-badge"><i></i> RULE-BASED ENGINE</span></div>
+        <div id="demand-board" class="demand-board"></div>
+        <div class="procurement-note"><div class="procurement-note-icon">↗</div><div><strong>The procurement intercept</strong><p>When a need is posted, RE:LOOP checks available items before a new purchase is made. A proposed match is not a saving. The ledger records an estimated replacement value only after the receiving organisation confirms the hand-off.</p></div></div>
+        <div class="section-heading"><div><p class="eyebrow">THE SUPPLY SIDE</p><h2>What is available to reroute?</h2></div><button class="text-button" data-go="exchange">Manage listings <span>→</span></button></div><div id="demand-supply-preview" class="demand-supply-preview"></div>
+        <p class="fine-print">Matching is a transparent prototype heuristic, not an AI prediction. It does not reserve real goods, contact suppliers or issue purchase approvals. Confirm condition, safeguarding, quantities and hand-off details with authorised people.</p>
+      </section>
+
+      <section class="page" id="page-litter" aria-labelledby="litter-heading">
+        <div class="page-title-row"><div><p class="eyebrow">04 / LITTERSIGNAL</p><h1 id="litter-heading">Make the invisible <em>visible.</em></h1><p class="intro-copy">Report a litter hotspot with enough context for a community group to assess and coordinate a safe cleanup.</p></div><div class="page-mark">L<span>03</span></div></div>
+        <div class="litter-layout"><div class="panel report-panel"><div class="panel-header"><div><h3>Log a litter hotspot</h3><p>Share the location and what needs attention.</p></div><span class="form-step">01 / 01</span></div><form id="litter-form" class="stacked-form"><label>AREA OR LANDMARK<input name="area" required maxlength="90" placeholder="e.g. North gate, beside the bus stop"></label><div class="form-two"><label>WHAT DID YOU NOTICE?<select name="type" required><option value="">Choose a type</option><option>Mixed litter</option><option>Plastic packaging</option><option>Food waste</option><option>Construction debris</option><option>Overflowing bin</option><option>Other</option></select></label><label>ESTIMATED SIZE<select name="size" required><option value="">Select scale</option><option>Small · one bag or less</option><option>Medium · several bags</option><option>Large · needs organized support</option></select></label></div><label>SHORT DESCRIPTION<textarea name="description" rows="3" maxlength="260" placeholder="What should volunteers know before they assess it?"></textarea></label><label class="check-row"><input type="checkbox" name="safe" required><span>I am reporting from a safe place. I will not handle unknown, sharp, medical or hazardous waste.</span></label><button class="button button-dark full-button" type="submit">Submit community report <span>↗</span></button><p class="fine-print">Do not enter private contact details. Reports are stored only in this browser prototype and are not sent to a response team.</p></form></div><div class="litter-side"><div class="panel litter-note"><div class="note-symbol">!</div><h3>Safety comes first.</h3><p>Observe, document and report. Never touch broken glass, medical waste, chemicals, batteries or unidentified materials. Escalate dangerous situations to the appropriate local authority.</p></div><div class="panel zone-panel"><div class="panel-header"><div><h3>Community watch</h3><p>Illustrative demo zones</p></div><span class="status-live"><i></i> TRACKING</span></div><div class="zone-list"><div><span class="zone-dot green"></span><span>Campus north</span><strong>2 open</strong></div><div><span class="zone-dot amber"></span><span>Market lane</span><strong>4 open</strong></div><div><span class="zone-dot green"></span><span>Library approach</span><strong>1 open</strong></div><div><span class="zone-dot red"></span><span>Canal-side path</span><strong>Needs assessment</strong></div></div><p class="fine-print">No live map or verified location data is connected in this prototype.</p></div></div></div>
+        <div class="section-heading"><div><p class="eyebrow">COMMUNITY SIGNALS</p><h2>Recent reports</h2></div><span class="report-total" id="report-total">18 reports logged</span></div><div class="report-list" id="report-list"></div>
+      </section>
+
+      <section class="page" id="page-routes" aria-labelledby="routes-heading">
+        <div class="page-title-row"><div><p class="eyebrow">05 / RECOVERY ROUTES</p><h1 id="routes-heading">A destination for <em>every material.</em></h1><p class="intro-copy">Coordinate the next responsible step after an item is identified: reuse, repair, recycling or a specialist collection route.</p></div><div class="page-mark">R<span>04</span></div></div>
+        <div class="route-summary-grid"><div class="route-summary-card"><span>READY FOR PICKUP</span><strong id="route-ready-count">03</strong><small>Community collections</small></div><div class="route-summary-card"><span>NEEDS A MATCH</span><strong id="route-match-count">02</strong><small>Materials awaiting a destination</small></div><div class="route-summary-card"><span>COMPLETED THIS MONTH</span><strong id="route-done-count">12</strong><small>Recorded recovery actions</small></div></div>
+        <div class="route-board"><div class="route-board-head"><div><h2>Recovery queue</h2><p>Demo tasks · mark a task complete to update your local ledger.</p></div><div class="queue-legend"><span><i class="queue-dot queued"></i>Queued</span><span><i class="queue-dot active-dot"></i>In progress</span></div></div><div id="route-list" class="route-list"></div></div>
+        <div class="route-callout"><div class="route-callout-icon">↗</div><div><strong>Make the hand-off count.</strong><p>A route is only complete when someone records where the material went. The prototype logs actions locally; real deployments would need verified partner accounts and collection receipts.</p></div></div>
+      </section>
+
+      <section class="page" id="page-impact" aria-labelledby="impact-heading">
+        <div class="page-title-row"><div><p class="eyebrow">06 / IMPACT LEDGER</p><h1 id="impact-heading">Proof over <em>promises.</em></h1><p class="intro-copy">Track what the community records, how it moves and what still needs verification. No made-up carbon savings.</p></div><button class="button button-dark" id="export-csv">↓ Export CSV</button></div>
+        <div class="ledger-highlight"><div><span class="ledger-kicker">RECORDED MATERIAL WEIGHT</span><strong id="ledger-weight">128.4 <small>kg</small></strong><span class="ledger-foot">Entered weights from demo recovery records</span></div><div class="ledger-side-mark">RE<br><span>CORD</span><br>IT.</div></div>
+        <div class="ledger-metrics"><div><span>Items rehomed</span><strong id="ledger-rehomed">246</strong><small>Reuse exchange actions</small></div><div><span>Reports submitted</span><strong id="ledger-reports">18</strong><small>Community observations</small></div><div><span>Routes completed</span><strong id="ledger-routes">12</strong><small>Locally recorded hand-offs</small></div><div><span>Open tasks</span><strong id="ledger-open">7</strong><small>Awaiting follow-through</small></div><div><span>Est. replacement value</span><strong id="ledger-replacement">৳0</strong><small>Confirmed reuse only</small></div></div>
+        <div class="section-heading"><div><p class="eyebrow">THE AUDIT TRAIL</p><h2>Recorded activity</h2></div><span class="fine-print">Demo records are illustrative</span></div><div class="ledger-table-wrap"><table class="ledger-table"><thead><tr><th>ACTIVITY</th><th>PATHWAY</th><th>WEIGHT</th><th>EST. REPLACEMENT VALUE</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="ledger-table-body"></tbody></table></div>
+        <div class="method-note"><strong>Measurement note</strong><p>Material weight is summed from the values entered in each record. Item counts reflect recorded demo actions. RE:LOOP does not currently calculate carbon savings, landfill diversion percentages or independently verified impact. Those metrics require validated local factors and partner-confirmed data.</p></div>
+      </section>
+
+      <footer class="app-footer"><span>RE:LOOP <b>·</b> A material afterlife network</span><span>BUILT FOR CIRCULAR COMMUNITIES <b>✳</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="listing-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="listing-modal-title"><div class="modal-head"><div><p class="eyebrow">SECONDLIFE EXCHANGE</p><h2 id="listing-modal-title">Give it a next life.</h2></div><button class="icon-button modal-close" data-close-modal aria-label="Close">×</button></div><form id="listing-form" class="stacked-form"><label>ITEM NAME<input name="title" required maxlength="70" placeholder="e.g. Set of geometry boxes"></label><div class="form-two"><label>CATEGORY<select name="category" required><option value="">Choose category</option><option>School supplies</option><option>Books</option><option>Everyday</option><option>Materials</option></select></label><label>CONDITION<select name="condition" required><option>Good</option><option>Like new</option><option>Needs repair</option></select></label></div><div class="form-two"><label>QUANTITY<input name="quantity" type="number" min="1" max="100" value="1" required></label><label>APPROX. WEIGHT (KG)<input name="weight" type="number" min="0" max="1000" step="0.1" value="0.5" required></label></div><label>PICKUP AREA<input name="area" required maxlength="90" placeholder="Public meeting point or campus zone"></label><label>DETAILS<textarea name="description" rows="2" maxlength="200" placeholder="Size, subject, completeness or other helpful details"></textarea></label><button class="button button-dark full-button" type="submit">Publish listing <span>↗</span></button><p class="fine-print">Use a public, agreed hand-off point. Do not publish private addresses or personal phone numbers.</p></form></section>
+  </div>
+  <div class="modal-backdrop" id="need-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="need-modal-title"><div class="modal-head"><div><p class="eyebrow">DEMAND RADAR</p><h2 id="need-modal-title">Post a real need.</h2></div><button class="icon-button need-modal-close" aria-label="Close">×</button></div><form id="need-form" class="stacked-form"><label>WHAT DOES YOUR GROUP NEED?<input name="title" required maxlength="80" placeholder="e.g. Geometry boxes for new students"></label><div class="form-two"><label>MATERIAL CATEGORY<select name="category" required><option value="">Choose category</option><option>School supplies</option><option>Books</option><option>Everyday</option><option>Materials</option></select></label><label>QUANTITY NEEDED<input name="quantity" type="number" min="1" max="500" value="5" required></label></div><div class="form-two"><label>DESTINATION / PUBLIC HAND-OFF AREA<input name="area" required maxlength="90" placeholder="e.g. Student support office"></label><label>PRIORITY<select name="priority"><option>Standard</option><option>Time-sensitive</option></select></label></div><label>ESTIMATED REPLACEMENT VALUE PER UNIT (BDT)<input name="unitCost" type="number" min="0" max="100000" step="1" value="0"><small>Optional planning estimate. Not a confirmed saving.</small></label><label>WHY IS IT NEEDED?<textarea name="description" rows="2" maxlength="220" placeholder="Who needs it and what makes an item suitable?"></textarea></label><button class="button button-dark full-button" type="submit">Publish need and search surplus <span>↗</span></button><p class="fine-print">Only post on behalf of a group you are authorised to represent. Do not include student names or private information.</p></form></section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="src/app.js" defer></script>
+</body>
+</html>

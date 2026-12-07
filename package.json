@@ -1,0 +1,11 @@
+{
+  "name": "reloop-material-afterlife-network",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Demand-first circularity prototype for schools and communities",
+  "scripts": {
+    "test": "node tests/smoke.cjs",
+    "check": "node --check src/app.js && node tests/smoke.cjs",
+    "serve": "python -m http.server 4173"
+  }
+}

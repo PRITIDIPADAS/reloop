@@ -1,0 +1,10 @@
+{
+  "name": "RE:LOOP — Material Afterlife Network",
+  "short_name": "RE:LOOP",
+  "description": "A demand-first circularity network that matches idle materials to real needs before new purchasing and routes leftovers to recovery.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5ef",
+  "theme_color": "#183c32",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
